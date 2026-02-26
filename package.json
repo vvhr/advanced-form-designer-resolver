@@ -1,6 +1,6 @@
 {
   "name": "advanced-form-designer-resolver",
-  "version": "1.0.0",
+  "version": "0.1.1",
   "description": "Schema and props resolver for advanced-ele-ui form designer",
   "type": "module",
   "main": "./dist/index.cjs",

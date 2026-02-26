@@ -182,7 +182,6 @@ function resolveItem(item: DesignerFormSchema): FormSchema {
 
 /**
  * 将 DesignerFormSchema 数组解析为 FormSchema 数组
- * 每次调用都会执行完整解析，确保数据一致性
  */
 function schemaResolver(data: DesignerFormSchema[]): FormSchema[] {
   if (!data || data.length === 0) {

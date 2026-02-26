@@ -40,7 +40,7 @@ export interface ResolverValue {
     enable?: boolean
 }
 
-interface FormSchemaProps {
+export interface FormSchemaProps {
     layoutProps?: {
         span?: number;
         alone?: boolean;
