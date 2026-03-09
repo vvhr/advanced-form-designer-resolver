@@ -167,6 +167,13 @@ function resolveItem(item: DesignerFormSchema): FormSchema {
     }
   })
 
+  // 特殊处理 componentProps.columns
+  if (item.componentProps?.columns && item.component === 'Table') {
+    // 使用 tablecolumnresolver 解析 columns
+    tableColumnsResolver(item.componentProps.columns)
+  }
+
+
   // 特殊处理 insideProps.renders
   if (item.insideProps?.renders) {
     handleResolveProperty(item.insideProps.renders)
@@ -178,6 +185,24 @@ function resolveItem(item: DesignerFormSchema): FormSchema {
   }
 
   return item as unknown as FormSchema
+}
+
+const TABLE_COLUMN_D_FIELDS = ['hidden', 'disabled', 'editable', 'formatter', 'copyable', 'clickable'] as const
+
+function tableColumnsResolver(columns: any[]): void {
+  const fnParams = ['row', 'index', 'column', 'form', 'excontext', 'editable']
+  columns.forEach(column => {
+    for (const field of TABLE_COLUMN_D_FIELDS) {
+      const dKey = `_d_${field}` as keyof typeof column
+      if (column[dKey]) {
+        let code = getExpCode(column[dKey] as string)
+        if (!code.includes('return')) {
+          code = 'return ' + code
+        }
+        column[field] = new Function(...fnParams, code)
+      }
+    }
+  })
 }
 
 /**
